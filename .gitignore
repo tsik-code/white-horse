@@ -1,0 +1,23 @@
+# Зависимости и сборка клиента
+node_modules/
+dist/
+
+# Сборка сервера
+**/bin/
+**/obj/
+
+# Локальная база данных и логи
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Служебные артефакты инструментов и отчётов
+.multitool/
+.office-verify/
+
+# ОС и IDE
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

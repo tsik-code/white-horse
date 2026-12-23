@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  frontend:
+    name: Frontend (React + Vite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+  backend:
+    name: Backend (ASP.NET Core)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Restore
+        run: dotnet restore server/WhiteHorse.Api/WhiteHorse.Api.csproj
+
+      - name: Build
+        run: dotnet build server/WhiteHorse.Api/WhiteHorse.Api.csproj --no-restore --configuration Release
+
+  api-smoke:
+    name: API smoke test
+    runs-on: ubuntu-latest
+    needs: backend
+    defaults:
+      run:
+        working-directory: server/WhiteHorse.Api
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Start API
+        run: |
+          dotnet run --no-launch-profile > "$RUNNER_TEMP/api.log" 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -fsS http://localhost:5080/api/events -o "$RUNNER_TEMP/events.json"; then
+              break
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/api.log"
+
+      - name: Check endpoints
+        run: |
+          set -e
+          jq -e '.total == 6' "$RUNNER_TEMP/events.json" > /dev/null
+          jq -e '.items | length == 6' "$RUNNER_TEMP/events.json" > /dev/null
+          curl -fsS http://localhost:5080/api/events/1 | jq -e '.sessions | length == 3' > /dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5080/api/admin/events)" = "401"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:5080/api/bookings -H 'Content-Type: application/json' -d '{}')" = "400"
+          echo 'API smoke tests passed'
+
+      - name: Check double booking returns 409
+        run: |
+          set -e
+          body='{"sessionId":2,"seatCodes":["10-2"],"name":"CI Test","email":"ci@example.com","phone":"+7 900 000-00-00"}'
+          first=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:5080/api/bookings -H 'Content-Type: application/json' -d "$body")
+          second=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:5080/api/bookings -H 'Content-Type: application/json' -d "$body")
+          echo "first=$first second=$second"
+          test "$first" = "201"
+          test "$second" = "409"
