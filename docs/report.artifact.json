@@ -1,0 +1,16 @@
+{
+  "output": "practice-report.docx",
+  "source": "report.build.cjs",
+  "skill": "word",
+  "assets": [
+    "assets/er-diagram.jpg",
+    "assets/screen-afisha.jpg",
+    "assets/screen-event.jpg",
+    "assets/screen-hall.jpg",
+    "assets/screen-confirmation.jpg",
+    "assets/screen-admin-events.jpg",
+    "assets/screen-admin-bookings.jpg"
+  ],
+  "build": "multitool-node report.build.cjs",
+  "verify": "multitool-node --skill word check.cjs practice-report.docx"
+}

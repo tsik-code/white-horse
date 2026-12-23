@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>ER-диаграмма базы данных</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff; color: #1c1c1e; }
+      .canvas { position: relative; width: 1180px; height: 760px; background: #ffffff; overflow: hidden; }
+      .entity { position: absolute; width: 230px; border: 1.5px solid #9fb3c8; border-radius: 6px; background: #fff; overflow: hidden; }
+      .entity__title { font-weight: 700; font-size: 14px; padding: 6px 10px; background: #1f3552; color: #fff; letter-spacing: 0.02em; }
+      .entity__rows { padding: 4px 0; }
+      .row { display: flex; justify-content: space-between; gap: 8px; padding: 1px 10px; font-size: 11.5px; line-height: 17px; white-space: nowrap; }
+      .row .type { color: #6b7a8c; font-size: 10.5px; }
+      .pk { color: #b06500; font-weight: 700; }
+      .fk { color: #2a6fdb; font-weight: 600; }
+      .uk { color: #2a8a6f; font-weight: 600; }
+      svg.wires { position: absolute; left: 0; top: 0; width: 1180px; height: 760px; }
+      .wire { fill: none; stroke: #55697e; stroke-width: 1.6; }
+      .wire--dashed { stroke-dasharray: 5 4; }
+      .card { font-size: 12px; font-weight: 700; fill: #1f3552; }
+      .legend { position: absolute; left: 24px; bottom: 14px; font-size: 11.5px; color: #55697e; }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <svg class="wires" viewBox="0 0 1180 760" xmlns="http://www.w3.org/2000/svg">
+        <path class="wire" d="M 244 190 H 272 V 92 H 300" />
+        <text class="card" x="250" y="184">1</text>
+        <text class="card" x="280" y="84">N</text>
+
+        <path class="wire" d="M 130 140 V 20 H 710 V 40" />
+        <text class="card" x="136" y="132">1</text>
+        <text class="card" x="716" y="34">N</text>
+
+        <path class="wire" d="M 410 144 V 240" />
+        <text class="card" x="416" y="152">1</text>
+        <text class="card" x="416" y="232">N</text>
+
+        <path class="wire" d="M 520 92 H 560 V 390 H 590" />
+        <text class="card" x="526" y="84">1</text>
+        <text class="card" x="566" y="384">N</text>
+
+        <path class="wire" d="M 710 264 V 330" />
+        <text class="card" x="716" y="272">1</text>
+        <text class="card" x="716" y="324">N</text>
+
+        <path class="wire" d="M 810 390 H 835 V 152 H 860" />
+        <text class="card" x="814" y="382">1</text>
+        <text class="card" x="840" y="166">N</text>
+
+        <path class="wire" d="M 985 264 V 330" />
+        <text class="card" x="991" y="272">1</text>
+        <text class="card" x="991" y="324">N</text>
+
+        <path class="wire wire--dashed" d="M 810 440 H 845 V 505 H 860" />
+        <text class="card" x="814" y="434">1</text>
+        <text class="card" x="838" y="499">N</text>
+      </svg>
+
+      <div class="entity" style="left: 24px; top: 140px">
+        <div class="entity__title">Venues — площадки</div>
+        <div class="entity__rows">
+          <div class="row"><span class="pk">Id (PK)</span><span class="type">int</span></div>
+          <div class="row"><span>Name</span><span class="type">string</span></div>
+          <div class="row"><span>Address</span><span class="type">string</span></div>
+        </div>
+      </div>
+
+      <div class="entity" style="left: 300px; top: 40px; width: 220px">
+        <div class="entity__title">Halls — залы</div>
+        <div class="entity__rows">
+          <div class="row"><span class="pk">Id (PK)</span><span class="type">int</span></div>
+          <div class="row"><span class="fk">VenueId (FK)</span><span class="type">int</span></div>
+          <div class="row"><span>Name</span><span class="type">string</span></div>
+        </div>
+      </div>
+
+      <div class="entity" style="left: 300px; top: 240px">
+        <div class="entity__title">Seats — места зала</div>
+        <div class="entity__rows">
+          <div class="row"><span class="pk">Id (PK)</span><span class="type">int</span></div>
+          <div class="row"><span class="fk">HallId (FK)</span><span class="type">int</span></div>
+          <div class="row"><span class="uk">Code</span><span class="type">string, UQ</span></div>
+          <div class="row"><span>Label</span><span class="type">string</span></div>
+          <div class="row"><span>Kind</span><span class="type">table | zone</span></div>
+          <div class="row"><span>TableNumber, SeatNumber</span><span class="type">int?</span></div>
+          <div class="row"><span>ZoneName</span><span class="type">string?</span></div>
+          <div class="row"><span>Category</span><span class="type">string</span></div>
+          <div class="row"><span>Price</span><span class="type">int</span></div>
+          <div class="row"><span>X, Y</span><span class="type">double</span></div>
+        </div>
+      </div>
+
+      <div class="entity" style="left: 590px; top: 40px; width: 240px">
+        <div class="entity__title">Events — мероприятия</div>
+        <div class="entity__rows">
+          <div class="row"><span class="pk">Id (PK)</span><span class="type">int</span></div>
+          <div class="row"><span class="fk">VenueId (FK)</span><span class="type">int</span></div>
+          <div class="row"><span>Title</span><span class="type">string</span></div>
+          <div class="row"><span>Description</span><span class="type">string</span></div>
+          <div class="row"><span>Genre</span><span class="type">string</span></div>
+          <div class="row"><span>DurationMinutes</span><span class="type">int</span></div>
+          <div class="row"><span>AgeRating</span><span class="type">string</span></div>
+          <div class="row"><span>PosterUrl</span><span class="type">string?</span></div>
+          <div class="row"><span>CreatedAt</span><span class="type">datetime</span></div>
+        </div>
+      </div>
+
+      <div class="entity" style="left: 590px; top: 330px; width: 220px">
+        <div class="entity__title">Sessions — сеансы</div>
+        <div class="entity__rows">
+          <div class="row"><span class="pk">Id (PK)</span><span class="type">int</span></div>
+          <div class="row"><span class="fk">EventId (FK)</span><span class="type">int</span></div>
+          <div class="row"><span class="fk">HallId (FK)</span><span class="type">int</span></div>
+          <div class="row"><span>StartsAt</span><span class="type">datetime</span></div>
+        </div>
+      </div>
+
+      <div class="entity" style="left: 860px; top: 40px; width: 250px">
+        <div class="entity__title">Bookings — брони</div>
+        <div class="entity__rows">
+          <div class="row"><span class="pk">Id (PK)</span><span class="type">int</span></div>
+          <div class="row"><span class="fk">SessionId (FK)</span><span class="type">int</span></div>
+          <div class="row"><span>CustomerName</span><span class="type">string</span></div>
+          <div class="row"><span>Email</span><span class="type">string</span></div>
+          <div class="row"><span>Phone</span><span class="type">string</span></div>
+          <div class="row"><span class="uk">Code</span><span class="type">string, UQ</span></div>
+          <div class="row"><span>CreatedAt</span><span class="type">datetime</span></div>
+          <div class="row"><span>Status</span><span class="type">active | cancelled</span></div>
+          <div class="row"><span>CancelledAt</span><span class="type">datetime?</span></div>
+        </div>
+      </div>
+
+      <div class="entity" style="left: 860px; top: 330px; width: 250px">
+        <div class="entity__title">BookingSeats — места брони</div>
+        <div class="entity__rows">
+          <div class="row"><span class="pk">Id (PK)</span><span class="type">int</span></div>
+          <div class="row"><span class="fk">BookingId (FK)</span><span class="type">int</span></div>
+          <div class="row"><span class="fk">SessionId</span><span class="type">int</span></div>
+          <div class="row"><span>SeatCode</span><span class="type">string</span></div>
+          <div class="row"><span>IsActive</span><span class="type">bool</span></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        PK — первичный ключ, FK — внешний ключ, UQ — уникальный индекс; 1 : N — связь «один ко многим»;
+        пунктир — связь BookingSeats.SessionId (используется в частичном уникальном индексе
+        (SessionId, SeatCode) WHERE IsActive = 1)
+      </div>
+    </div>
+  </body>
+</html>

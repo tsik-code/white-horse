@@ -1,0 +1,8 @@
+{
+  "output": "practice-diary.docx",
+  "source": "diary.build.cjs",
+  "skill": "word",
+  "assets": [],
+  "build": "multitool-node diary.build.cjs",
+  "verify": "multitool-node --skill word check.cjs practice-diary.docx"
+}

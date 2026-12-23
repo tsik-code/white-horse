@@ -1,0 +1,8 @@
+{
+  "output": "practice-attestation.docx",
+  "source": "attestation.build.cjs",
+  "skill": "word",
+  "assets": [],
+  "build": "multitool-node attestation.build.cjs",
+  "verify": "multitool-node --skill word check.cjs practice-attestation.docx"
+}
