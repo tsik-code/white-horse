@@ -37,7 +37,4 @@ npm run dev
 - Логин: `admin`
 - Пароль: `admin123`
 
-Логин и хеш пароля хранятся в `server/WhiteHorse.Api/appsettings.json`
-(`Admin:Login`, `Admin:PasswordHash` — формат `PBKDF2$итерации$соль$хеш`,
-HMAC-SHA256, 100 000 итераций). Там же ключ подписи JWT (`Admin:JwtKey`).
 
